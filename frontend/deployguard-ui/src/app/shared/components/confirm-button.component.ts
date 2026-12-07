@@ -1,0 +1,2 @@
+import { Component,input,output } from '@angular/core';
+@Component({selector:'app-confirm-button',standalone:true,template:`<button [class]="buttonClass()" [disabled]="disabled()" (click)="ask()">{{label()}}</button>`}) export class ConfirmButtonComponent{label=input.required<string>();message=input('Are you sure?');buttonClass=input('button danger');disabled=input(false);confirmed=output<void>();ask(){if(window.confirm(this.message()))this.confirmed.emit();}}

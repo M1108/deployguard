@@ -1,0 +1,2 @@
+import { Component,input,output } from '@angular/core';
+@Component({selector:'app-error-state',standalone:true,template:`<section class="error-state" role="alert"><strong>Unable to load this view</strong><p>{{message()}}</p>@if(retryable()){<button class="button secondary" (click)="retry.emit()">Try again</button>}</section>`}) export class ErrorStateComponent{message=input('Please try again.');retryable=input(true);retry=output<void>();}

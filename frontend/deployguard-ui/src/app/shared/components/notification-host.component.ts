@@ -1,0 +1,2 @@
+import { Component,inject } from '@angular/core';import { NotificationService } from '../../core/services/notification.service';
+@Component({selector:'app-notification-host',standalone:true,template:`<div class="notices" aria-live="polite">@for(n of service.notices();track n.id){<button class="notice" [class]="'notice '+n.type" (click)="service.dismiss(n.id)">{{n.message}}<span>×</span></button>}</div>`}) export class NotificationHostComponent{readonly service=inject(NotificationService);}

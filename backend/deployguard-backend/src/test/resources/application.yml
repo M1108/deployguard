@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:deployguard;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+deployguard:
+  cors:
+    allowed-origins: http://localhost:4200
+  security:
+    jwt:
+      issuer: deployguard-test
+      secret: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+      access-token-ttl: PT15M
+      refresh-token-ttl: P30D
+  github:
+    client-id: test-client-id
+    client-secret: test-client-secret
+    callback-url: http://localhost:8080/api/v1/github/callback
+    frontend-success-url: http://localhost:4200/settings/github?status=connected
+    frontend-failure-url: http://localhost:4200/settings/github?status=failed
+    encryption-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+    oauth-state-ttl: PT10M
+    connect-timeout: PT2S
+    read-timeout: PT2S
+    api-base-url: https://api.github.test
+    oauth-base-url: https://github.test
+    scopes: read:user,repo
